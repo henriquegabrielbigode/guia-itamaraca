@@ -1,101 +1,169 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12384b">
-<meta name="description" content="Guia independente de turismo, história, cultura e serviços da Ilha de Itamaracá, Pernambuco.">
-<title>Guia Itamaracá | Portal de informações turísticas</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075080">
+<meta name="description" content="Guia turístico independente da Ilha de Itamaracá, Pernambuco. Descubra praias, história, cultura e pontos turísticos.">
+<title>Guia Itamaracá | Descubra. Conheça. Se encante.</title>
 <style>
-:root{--deep:#103448;--deep2:#0b2939;--sea:#28677b;--sand:#c9a978;--sand2:#eadfc9;--paper:#f7f6f2;--white:#fff;--ink:#203b49;--muted:#71818a;--line:#e7e8e4;--shadow:0 18px 50px rgba(17,49,65,.10)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.container{width:min(1160px,calc(100% - 48px));margin:auto}
-.topbar{height:5px;background:linear-gradient(90deg,#b9915c 0 28%,#e5d3b2 28% 53%,#2b6c80 53% 100%)}
-header{background:rgba(255,255,255,.97);position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(16,52,72,.08);backdrop-filter:blur(12px)}
-.head{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}.logo-mark{width:42px;height:42px;border-radius:50%;background:var(--deep);color:#e6d2ad;display:grid;place-items:center;font:26px Georgia,serif;border:1px solid #d7c29e;outline:1px solid var(--deep);outline-offset:3px;margin:0 5px 0 3px}.logo-text{font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--deep)}.logo-text span{color:#a98450}
-nav{display:flex;align-items:center;gap:22px}nav a{font-size:12px;color:#526873;font-weight:700;white-space:nowrap;transition:.2s}nav a:hover{color:#a98450}.head-action{font-size:11px;font-weight:800;letter-spacing:.07em;color:white;background:var(--deep);padding:13px 17px;border-radius:3px;white-space:nowrap}.hamb{display:none;background:white;border:1px solid var(--line);border-radius:3px;padding:10px 12px;color:var(--deep)}
-.hero{min-height:500px;position:relative;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(8,38,55,.83),rgba(8,38,55,.46) 54%,rgba(8,38,55,.08)),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Itamarac%C3%A1.jpg/1920px-Itamarac%C3%A1.jpg") center 48%/cover}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,rgba(5,31,45,.25))}
-.hero-content{position:relative;z-index:1;padding:78px 0 105px;max-width:700px}
-.overline{display:flex;align-items:center;gap:12px;color:#e8d4af;text-transform:uppercase;letter-spacing:.2em;font-size:10px;font-weight:800}.overline:before{content:"";height:1px;width:30px;background:var(--sand)}
-h1{font:500 clamp(42px,6vw,68px)/1.06 Georgia,serif;letter-spacing:-.025em;margin:23px 0 17px;max-width:660px}
-.hero p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.9);max-width:555px;margin:0 0 27px}
-.hero-buttons{display:flex;gap:11px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 19px;font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:3px}.btn-primary{background:white;color:var(--deep)}.btn-ghost{border:1px solid rgba(255,255,255,.7);color:white}.credit{position:absolute;z-index:2;bottom:14px;right:max(24px,calc((100% - 1160px)/2));font-size:9px;color:rgba(255,255,255,.8)}
-.search-wrap{position:relative;z-index:5;margin-top:-34px}.search-panel{background:white;box-shadow:var(--shadow);border:1px solid rgba(16,52,72,.06);padding:12px;display:flex;align-items:center;gap:13px;border-radius:4px}.search-symbol{font:28px Georgia,serif;color:#a98552;padding:0 8px}.search-panel input{border:0;outline:0;flex:1;min-width:0;padding:12px 0;font-size:13px;color:var(--ink)}.search-panel button{border:0;border-radius:3px;background:var(--deep);color:white;padding:14px 22px;font-size:10px;font-weight:800;letter-spacing:.08em}
-.quick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:17px 0 0}.quick-label{font-size:9px;font-weight:800;letter-spacing:.12em;color:#87939a;margin-right:5px}.quick a{font-size:10px;font-weight:700;color:#506773;background:#fff;border:1px solid #e8e6df;border-radius:30px;padding:8px 13px}.quick a:hover{border-color:#c6aa7c;color:var(--deep)}
-.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#a17d4c}.section h2{font:500 clamp(29px,4vw,39px)/1.15 Georgia,serif;color:var(--deep);margin:9px 0 9px}.section-head p{font-size:13px;line-height:1.7;color:var(--muted);max-width:590px;margin:0}.more{font-size:10px;font-weight:800;letter-spacing:.06em;color:#9b7849;white-space:nowrap;padding-bottom:4px}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{position:relative;min-height:138px;padding:21px 19px;background:#fff;border:1px solid var(--line);border-radius:4px;transition:.22s;overflow:hidden}.category:after{content:"↗";position:absolute;right:17px;top:17px;color:#b99a6a;font-size:15px;opacity:.75}.category:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d5c3a5}.cat-icon{height:34px;width:34px;border-radius:50%;display:grid;place-items:center;background:#f2eee5;color:#9b7849;font:19px Georgia,serif;margin-bottom:13px}.category h3{font:600 18px Georgia,serif;color:var(--deep);margin:0 0 7px}.category p{font-size:11px;line-height:1.55;color:var(--muted);margin:0;max-width:220px}
-.feature-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:white;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 8px 30px rgba(20,52,68,.05)}.feature-img{min-height:340px;background:url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Forte_Orange_na_Ilha_de_Itamaraca.jpg/1280px-Forte_Orange_na_Ilha_de_Itamaraca.jpg") center/cover no-repeat}.feature-copy{padding:42px 42px 35px;display:flex;flex-direction:column;justify-content:center}.tag{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a17d4c;font-weight:800}.feature-copy h3{font:500 32px/1.15 Georgia,serif;color:var(--deep);margin:13px 0}.feature-copy p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 20px}.inline-link{font-size:10px;font-weight:800;letter-spacing:.07em;color:#9a784a}
-.history-band{background:var(--deep);color:white}.history-inner{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;padding:66px 0}.history-inner .eyebrow{color:#e2c99f}.history-inner h2{font:500 clamp(31px,4vw,43px)/1.14 Georgia,serif;margin:12px 0 15px}.history-inner p{font-size:13px;line-height:1.85;color:#d1dce0;margin:0 0 22px;max-width:520px}.history-image{height:280px;background:linear-gradient(0deg,rgba(8,35,50,.35),transparent),url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Forte_Orange_na_Ilha_de_Itamaraca.jpg/1280px-Forte_Orange_na_Ilha_de_Itamaraca.jpg") center/cover;border:5px solid rgba(255,255,255,.1);outline:1px solid rgba(230,210,174,.5);outline-offset:7px}
-.knowledge{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.knowledge-card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}.knowledge-photo{height:130px;background:linear-gradient(135deg,#d6e2df,#9ebdc0);display:flex;align-items:end;padding:13px;color:white;font:20px Georgia,serif;text-shadow:0 1px 5px #234}.knowledge-card:nth-child(1) .knowledge-photo{background:linear-gradient(0deg,rgba(8,38,55,.25),rgba(8,38,55,.02)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Forte_Orange_na_Ilha_de_Itamaraca.jpg/800px-Forte_Orange_na_Ilha_de_Itamaraca.jpg") center/cover}.knowledge-card:nth-child(2) .knowledge-photo{background:linear-gradient(0deg,rgba(8,38,55,.18),rgba(8,38,55,.02)),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Itamarac%C3%A1.jpg/800px-Itamarac%C3%A1.jpg") center/cover}.knowledge-card:nth-child(3) .knowledge-photo{background:linear-gradient(135deg,#d8c49f,#8caeaa)}.knowledge-card:nth-child(4) .knowledge-photo{background:linear-gradient(135deg,#9bb6a6,#d8c7a8)}.knowledge-body{padding:17px}.knowledge-body h3{font:600 17px Georgia,serif;color:var(--deep);margin:0 0 8px}.knowledge-body p{font-size:11px;line-height:1.65;color:var(--muted);margin:0 0 12px}
-.visitor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.visitor-card{padding:21px;background:#fff;border:1px solid var(--line);border-radius:4px}.visitor-card h3{font:600 17px Georgia,serif;color:var(--deep);margin:0 0 8px}.visitor-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 12px}.visitor-card .mini{font-size:9px;color:#a17d4c;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.notice{margin:0 0 65px;background:#eee9de;border-left:3px solid var(--sand);padding:19px 22px;font-size:11px;line-height:1.75;color:#62727a}
-footer{background:#092838;color:#d6e0e3}.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px;padding:48px 0 35px}.footer-logo{font-weight:800;letter-spacing:.12em;color:white;font-size:15px}.footer-main p{font-size:11px;line-height:1.8;color:#b9c8ce;max-width:380px}.footer-main h4{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#dfc395;margin:0 0 14px}.footer-links{display:grid;gap:10px}.footer-links a{font-size:11px;color:#c4d0d4}.footer-links a:hover{color:#e5c999}.footer-bottom{border-top:1px solid rgba(255,255,255,.13);padding:17px 0 23px;font-size:9px;line-height:1.6;color:#9fb1b8;display:flex;justify-content:space-between;gap:15px}
-.no-results{display:none;padding:20px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:900px){nav{gap:12px}nav a{font-size:10px}.head-action{display:none}.category-grid{grid-template-columns:repeat(2,1fr)}.knowledge{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.container{width:calc(100% - 34px)}.head{height:67px}.hamb{display:block}nav{display:none;position:absolute;top:67px;left:0;right:0;background:white;padding:17px 22px 22px;box-shadow:0 12px 18px rgba(0,0,0,.08);flex-direction:column;align-items:flex-start;gap:17px}nav.open{display:flex}nav a{font-size:12px}.logo-mark{width:36px;height:36px;font-size:22px}.logo-text{font-size:13px}.hero{min-height:490px;background-position:56% center}.hero-content{padding:65px 0 91px}.hero h1{font-size:47px;max-width:450px}.hero p{font-size:14px;line-height:1.75;max-width:450px}.credit{right:17px;font-size:8px}.search-panel{gap:5px;padding:8px}.search-symbol{padding:0 5px}.search-panel input{font-size:11px}.search-panel button{padding:13px 12px;font-size:9px}.quick{gap:7px}.quick-label{width:100%;margin-bottom:2px}.quick a{font-size:9px;padding:8px 11px}.section{padding:55px 0}.section-head{display:block}.more{display:inline-block;margin-top:14px}.category-grid{gap:9px}.category{padding:16px 14px;min-height:142px}.category h3{font-size:16px}.category p{font-size:10px}.feature-grid{grid-template-columns:1fr}.feature-img{min-height:230px}.feature-copy{padding:25px 22px 27px}.feature-copy h3{font-size:28px}.history-inner{grid-template-columns:1fr;gap:27px;padding:53px 0}.history-image{height:220px}.knowledge{gap:10px}.knowledge-photo{height:105px}.knowledge-body{padding:13px}.knowledge-body h3{font-size:15px}.knowledge-body p{font-size:10px}.visitor-grid{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr;gap:23px;padding:40px 0 25px}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:5px}}
+:root{
+ --blue:#075080;--blue2:#063b63;--blue3:#0b6798;--aqua:#37b9d5;
+ --yellow:#ffc928;--yellow2:#ffe28a;--pale:#eaf5fc;--pale2:#f5faff;
+ --ink:#123651;--muted:#60788a;--white:#fff;--line:#dceaf3;
+ --shadow:0 7px 22px rgba(4,52,83,.13)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.container{width:min(1240px,calc(100% - 56px));margin:auto}
+header{height:82px;background:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,43,73,.08)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:245px}
+.brand-symbol{width:82px;height:64px;display:grid;place-items:center;color:var(--blue);font-size:40px;line-height:1;position:relative}
+.brand-symbol:before{content:"";position:absolute;width:61px;height:44px;border:4px solid var(--yellow);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(-20deg);top:3px;left:9px}
+.brand-symbol:after{content:"〰";position:absolute;bottom:0;left:7px;color:var(--aqua);font-size:42px;font-weight:bold}
+.brand-symbol span{position:relative;z-index:1;font-size:35px}
+.brand-name{font-weight:900;line-height:1.02;color:var(--blue);font-size:17px;letter-spacing:-.3px}
+.brand-name strong{display:block;font-size:22px}
+.brand-name small{display:block;font-size:7px;letter-spacing:.08em;margin-top:4px}
+.brand-divider{height:50px;width:2px;background:#0b5785;opacity:.8;margin-left:5px}
+nav{display:flex;align-items:center;gap:19px}
+nav a{font-size:12px;font-weight:700;color:#173b55;white-space:nowrap;padding:9px 0}
+nav a.active,nav a:hover{color:#fff;background:var(--blue);padding:9px 14px;border-radius:20px}
+.header-search{border:0;background:#eef5fa;color:var(--blue);width:43px;height:43px;border-radius:50%;font-size:22px;cursor:pointer}
+.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:7px;padding:10px;color:var(--blue)}
+.hero{height:500px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(0,64,112,.88) 0%,rgba(0,87,139,.66) 39%,rgba(0,76,119,.04) 78%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Forte_Orange_na_Ilha_de_Itamaraca.jpg/1600px-Forte_Orange_na_Ilha_de_Itamaraca.jpg") center 48%/cover no-repeat}
+.hero:after{content:"";position:absolute;left:-3%;right:-3%;bottom:-48px;height:83px;background:#fff;border-radius:50% 50% 0 0/45% 45% 0 0}
+.hero-content{position:relative;z-index:2;color:#fff;max-width:590px;padding:0 0 22px}
+.kicker{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#ffe06d}
+.kicker:after{content:"";display:block;width:48px;height:3px;background:var(--yellow);margin-top:8px}
+h1{font-size:clamp(48px,6vw,76px);line-height:.98;letter-spacing:-2px;margin:16px 0 17px;font-family:Georgia,'Times New Roman',serif;font-weight:700}
+h1 span{display:block;color:var(--yellow)}
+.hero p{font-size:19px;line-height:1.42;max-width:475px;margin:0 0 24px}
+.primary-btn{display:inline-flex;align-items:center;gap:14px;background:var(--yellow);color:#073d61;padding:14px 23px;border-radius:28px;font-size:13px;font-weight:800;box-shadow:0 4px 12px #003e672e}
+.primary-btn:hover{background:#ffda55;transform:translateY(-1px)}
+.hero-dots{position:absolute;z-index:3;right:5%;bottom:65px;display:flex;gap:11px}
+.hero-dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.7}
+.hero-dots i:first-child{background:var(--yellow);opacity:1}
+.search-area{position:relative;z-index:5;margin-top:-35px}
+.search-box{margin:auto;width:min(970px,100%);background:white;border-radius:50px;box-shadow:0 7px 20px rgba(0,47,78,.18);padding:9px 12px 9px 27px;display:flex;align-items:center;gap:15px;border:1px solid #e8f1f7}
+.search-icon{font-size:28px;color:var(--blue)}
+.search-box input{border:0;outline:0;flex:1;min-width:0;font-size:14px;color:var(--ink);padding:12px 0}
+.search-box button{border:0;background:var(--blue);color:white;border-radius:28px;padding:13px 25px;font-size:12px;font-weight:800;cursor:pointer}
+.explore{padding:25px 0 34px;text-align:center}
+.section-title{display:flex;align-items:center;justify-content:center;gap:25px;margin:0 0 17px}
+.section-title:before,.section-title:after{content:"";height:2px;width:92px;background:var(--aqua)}
+.section-title h2{font:700 27px Georgia,serif;color:var(--blue);margin:0}
+.category-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.category{min-height:124px;background:#eaf5fd;border:1px solid #deedf8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--blue);font-weight:800;font-size:13px;transition:.2s;padding:13px 7px}
+.category:hover{background:#d9efff;transform:translateY(-3px);box-shadow:var(--shadow)}
+.category .ico{font-size:34px;line-height:1.05;color:var(--blue)}
+.content-section{padding:5px 0 35px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-heading h2{font-size:27px;color:#0b3150;margin:0;font-weight:800;letter-spacing:-.7px}
+.section-heading h2:after{content:"";display:block;width:48px;height:3px;background:var(--yellow);margin-top:6px}
+.section-heading a{font-size:11px;color:var(--blue);font-weight:700}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature-card{border:1px solid #dce7ee;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 3px 8px rgba(10,48,72,.1);transition:.2s}
+.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.feature-photo{height:166px;background:#d9e8ef center/cover no-repeat}
+.photo-fort{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Forte_Orange_na_Ilha_de_Itamaraca.jpg/900px-Forte_Orange_na_Ilha_de_Itamaraca.jpg")}
+.photo-beach{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Itamarac%C3%A1.jpg/900px-Itamarac%C3%A1.jpg")}
+.photo-church{background-image:linear-gradient(135deg,#d5e3e8,#a6c0c9)}
+.photo-culture{background-image:linear-gradient(135deg,#c6d8d5,#f0d9a5)}
+.feature-info{padding:13px 14px 15px}
+.feature-info h3{font-size:15px;color:#0c3150;margin:0 0 7px}
+.feature-info p{font-size:11px;line-height:1.5;color:#526a7a;min-height:34px;margin:0 0 11px}
+.feature-info a{font-size:11px;color:#075080;font-weight:700}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:2px 0 40px}
+.promo{min-height:205px;border-radius:17px;overflow:hidden;display:flex;align-items:center;gap:22px;padding:25px 30px;position:relative}
+.promo-history{background:linear-gradient(110deg,#075080,#0c5e91);color:white}
+.promo-visit{background:#fff8e9;color:#103b5c}
+.promo-icon{font-size:55px;flex-shrink:0;line-height:1}
+.promo h3{font-size:20px;margin:0 0 9px}
+.promo p{font-size:12px;line-height:1.55;margin:0 0 14px;max-width:330px}
+.promo a{display:inline-block;border:1px solid currentColor;border-radius:24px;padding:9px 15px;font-size:11px;font-weight:800}
+.promo-visit:after{content:"";position:absolute;right:-20px;top:-20px;width:160px;height:260px;background:linear-gradient(90deg,transparent,rgba(255,201,40,.15)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Itamarac%C3%A1.jpg/500px-Itamarac%C3%A1.jpg") center/cover;clip-path:ellipse(48% 55% at 55% 50%)}
+footer{background:var(--blue2);color:white;position:relative;overflow:hidden}
+footer:before{content:"";height:20px;position:absolute;left:-3%;right:-3%;top:-12px;background:var(--yellow);border-radius:50%}
+.footer-main{display:grid;grid-template-columns:1.1fr 2fr 1fr;gap:30px;align-items:center;padding:42px 0 27px}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand .brand-symbol{color:#fff;width:65px}
+.footer-brand .brand-name{color:#fff}
+.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 12px;font-size:11px}
+.footer-nav a:hover{color:var(--yellow)}
+.social{text-align:right;font-size:11px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.22);padding:16px 0 25px;display:flex;justify-content:space-between;gap:15px;font-size:10px;color:#d5e5ef}
+.footer-bottom em{color:#ffe08a}
+@media(max-width:1000px){nav{gap:10px}nav a{font-size:10px}.brand{min-width:210px}.brand-symbol{width:65px}.category-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){
+ .container{width:calc(100% - 32px)}header{height:70px}.brand{min-width:0;gap:7px}.brand-symbol{width:52px;height:50px;font-size:30px}.brand-symbol:before{width:43px;height:34px;left:4px}.brand-symbol:after{font-size:32px}.brand-name{font-size:12px}.brand-name strong{font-size:17px}.brand-name small{font-size:6px}.brand-divider{height:38px}
+ nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:15px 22px 20px;box-shadow:0 10px 20px #002e4d20;flex-direction:column;align-items:stretch;gap:5px}
+ nav.open{display:flex}nav a{font-size:13px;padding:10px 12px}nav a.active,nav a:hover{padding:10px 12px}.header-search{display:none}.menu-btn{display:block}
+ .hero{height:480px;background-position:57% center}.hero:after{bottom:-58px}.hero-content{padding:0 0 30px;max-width:90%}
+ .kicker{font-size:10px}h1{font-size:53px;letter-spacing:-1.4px;max-width:410px}.hero p{font-size:15px;max-width:360px}
+ .hero-dots{bottom:57px;right:8%}.search-area{margin-top:-30px}.search-box{border-radius:18px;padding:8px 9px 8px 14px;gap:8px}.search-icon{font-size:22px}.search-box input{font-size:11px;padding:10px 0}.search-box button{padding:12px 14px;font-size:10px}
+ .explore{padding:24px 0 27px}.section-title{gap:12px}.section-title:before,.section-title:after{width:28px}.section-title h2{font-size:23px}
+ .category-grid{grid-template-columns:repeat(4,1fr);gap:8px}.category{min-height:98px;border-radius:10px;font-size:10px;padding:8px 3px;gap:7px}.category .ico{font-size:27px}
+ .section-heading h2{font-size:22px}.section-heading a{font-size:9px}.feature-grid{grid-template-columns:repeat(2,1fr);gap:10px}.feature-photo{height:115px}.feature-info{padding:10px}.feature-info h3{font-size:12px;line-height:1.25}.feature-info p{font-size:10px;min-height:43px}
+ .promo-grid{grid-template-columns:1fr;gap:12px;padding-bottom:28px}.promo{min-height:175px;padding:20px;gap:15px}.promo-icon{font-size:42px}.promo h3{font-size:17px}.promo p{font-size:11px;max-width:280px}.promo-visit:after{opacity:.45}
+ .footer-main{grid-template-columns:1fr;gap:18px;padding:36px 0 22px}.footer-nav{justify-content:flex-start;line-height:1.8}.social{text-align:left}.footer-bottom{display:block;line-height:1.8}.footer-bottom em{display:block}
+}
+@media(max-width:380px){h1{font-size:46px}.category-grid{grid-template-columns:repeat(2,1fr)}.category{min-height:82px;flex-direction:row;justify-content:flex-start;padding:12px}.category .ico{font-size:25px}.hero{height:455px}}
 </style>
 </head>
 <body>
-<div class="topbar"></div>
 <header><div class="container head">
-<a class="logo" href="#inicio"><span class="logo-mark">I</span><span class="logo-text">GUIA <span>ITAMARACÁ</span></span></a>
-<button class="hamb" id="hamb" aria-label="Abrir menu">☰</button>
-<nav id="nav"><a href="#inicio">Início</a><a href="#explore">Pontos turísticos</a><a href="#praias">Praias</a><a href="#historia">História</a><a href="#cultura">Cultura</a><a href="#gastronomia">Gastronomia</a><a href="#hospedagem">Hospedagem</a><a href="#eventos">Eventos</a></nav>
-<a class="head-action" href="#explore">EXPLORAR DESTINO&nbsp; →</a>
+<a class="brand" href="#inicio" aria-label="Guia Itamaracá início"><div class="brand-symbol"><span>♜</span></div><div class="brand-name">GUIA<strong>Itamaracá</strong><small>PORTAL DE INFORMAÇÕES TURÍSTICAS</small></div><div class="brand-divider"></div></a>
+<button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+<nav id="nav"><a class="active" href="#inicio">Início</a><a href="#destaques">Pontos Turísticos</a><a href="#praias">Praias</a><a href="#historia">História</a><a href="#cultura">Cultura</a><a href="#gastronomia">Gastronomia</a><a href="#hospedagem">Hospedagem</a><a href="#eventos">Eventos</a></nav>
+<button class="header-search" onclick="document.getElementById('busca').focus()" aria-label="Pesquisar">⌕</button>
 </div></header>
 <main>
 <section class="hero" id="inicio"><div class="container"><div class="hero-content">
-<div class="overline">Ilha de Itamaracá · Pernambuco</div>
-<h1>Ilha de Itamaracá</h1>
-<p>Conheça os atrativos naturais, históricos e culturais de um dos destinos mais especiais do litoral pernambucano.</p>
-<div class="hero-buttons"><a class="btn btn-primary" href="#explore">EXPLORAR O DESTINO&nbsp; →</a><a class="btn btn-ghost" href="#visitante">GUIA DO VISITANTE</a></div>
-</div></div><div class="credit">Foto: LeRoc · Wikimedia Commons · CC BY-SA 4.0</div></section>
-<div class="container search-wrap"><form class="search-panel" id="searchForm"><span class="search-symbol">⌕</span><input id="search" type="search" placeholder="Buscar praias, atrações, estabelecimentos e serviços" aria-label="Buscar no guia"><button type="submit">PESQUISAR</button></form>
-<div class="quick"><span class="quick-label">ACESSOS RÁPIDOS</span><a href="#praias">Praias</a><a href="#explore">Pontos turísticos</a><a href="#gastronomia">Gastronomia</a><a href="#hospedagem">Hospedagem</a><a href="#eventos">Eventos</a></div></div>
-
-<section class="section container" id="explore"><div class="section-head"><div><div class="eyebrow">Descubra cada experiência</div><h2>Explore Itamaracá</h2><p>Consulte as informações por área temática, com espaços dedicados aos atrativos e serviços da ilha.</p></div></div>
-<div class="category-grid" id="categories">
-<a class="category searchable" data-key="pontos turísticos atrações monumentos forte orange patrimônio" href="#destaques"><div class="cat-icon">⌂</div><h3>Pontos turísticos</h3><p>Conheça os lugares e monumentos que marcam a ilha.</p></a>
-<a class="category searchable" data-key="praias mar litoral areia praia do pilar" href="#praias"><div class="cat-icon">≈</div><h3>Praias</h3><p>Descubra os diferentes trechos do litoral e suas paisagens.</p></a>
-<a class="category searchable" data-key="história patrimônio memória colonial" href="#historia"><div class="cat-icon">◷</div><h3>História</h3><p>Formação territorial, memória e patrimônio histórico.</p></a>
-<a class="category searchable" data-key="cultura ciranda festas populares artesanato" href="#cultura"><div class="cat-icon">✳</div><h3>Cultura</h3><p>Tradições, manifestações populares e saberes locais.</p></a>
-<a class="category searchable" data-key="gastronomia restaurantes culinária comida" href="#gastronomia"><div class="cat-icon">♨</div><h3>Gastronomia</h3><p>Sabores, restaurantes e experiências gastronômicas.</p></a>
-<a class="category searchable" data-key="hospedagem pousadas hotéis estadia" href="#hospedagem"><div class="cat-icon">⌂</div><h3>Hospedagem</h3><p>Opções para planejar sua estadia na ilha.</p></a>
-<a class="category searchable" data-key="eventos agenda festas programação" href="#eventos"><div class="cat-icon">✦</div><h3>Eventos</h3><p>Agenda cultural e acontecimentos do município.</p></a>
-<a class="category searchable" data-key="guia visitante mapa acesso informações úteis" href="#visitante"><div class="cat-icon">⌖</div><h3>Guia do visitante</h3><p>Informações úteis para organizar sua visita.</p></a>
-</div><div class="no-results" id="noResults">Nenhum resultado encontrado. Tente outra busca.</div></section>
-
-<section class="section container" id="destaques" style="padding-top:0"><div class="section-head"><div><div class="eyebrow">Patrimônio em destaque</div><h2>Destaques da Ilha</h2><p>Atrativos publicados pela equipe do guia, com informações históricas e localização.</p></div><a class="more" href="#explore">VER CATEGORIAS →</a></div>
-<article class="feature-grid searchable" data-key="fortaleza de santa cruz forte orange patrimônio histórico holandeses monumento"><div class="feature-img" role="img" aria-label="Forte Orange na Ilha de Itamaracá"></div><div class="feature-copy"><div class="tag">Ponto turístico · Patrimônio histórico</div><h3>Fortaleza de Santa Cruz — Forte Orange</h3><p>Também conhecido como Forte Orange, o monumento é uma das principais referências históricas da Ilha de Itamaracá. Sua construção teve início durante a ocupação holandesa, no século XVII, e a fortificação passou por transformações ao longo do período colonial.</p><a class="inline-link" href="https://www.google.com/maps/search/?api=1&query=Forte+Orange+Ilha+de+Itamaraca" target="_blank" rel="noopener">VER LOCALIZAÇÃO NO MAPA&nbsp; ↗</a></div></article></section>
-
-<section class="history-band" id="historia"><div class="container history-inner"><div><div class="eyebrow">Memória e identidade</div><h2>Conheça a história da ilha</h2><p>Formação territorial, patrimônio colonial protegido e manifestações culturais que permanecem ativas no município. Um espaço para conhecer os acontecimentos, personagens e referências que ajudam a contar a trajetória de Itamaracá.</p><a class="btn btn-primary" href="#cultura">CONHECER HISTÓRIA E CULTURA&nbsp; →</a></div><div class="history-image" role="img" aria-label="Fortaleza histórica na Ilha de Itamaracá"></div></div></section>
-
-<section class="section container" id="cultura"><div class="section-head"><div><div class="eyebrow">Natureza, memória e tradições</div><h2>Conheça a ilha</h2><p>Conteúdos sobre os elementos que formam a identidade e a paisagem de Itamaracá.</p></div></div>
-<div class="knowledge">
-<article class="knowledge-card searchable" data-key="história patrimônio colonial fortaleza igreja engenho"><div class="knowledge-photo"></div><div class="knowledge-body"><h3>História e patrimônio</h3><p>Memória colonial, fortificações, igrejas e referências históricas do município.</p><a class="inline-link" href="#historia">SAIBA MAIS →</a></div></article>
-<article class="knowledge-card searchable" data-key="paisagem natural canal santa cruz manguezais restinga mata atlântica"><div class="knowledge-photo"></div><div class="knowledge-body"><h3>Paisagem natural</h3><p>Canal de Santa Cruz, manguezais, restinga e paisagens costeiras.</p><a class="inline-link" href="#praias">SAIBA MAIS →</a></div></article>
-<article class="knowledge-card searchable" data-key="cultura ciranda festas populares artesanato tradições"><div class="knowledge-photo">Cultura popular</div><div class="knowledge-body"><h3>Cultura e tradições</h3><p>Ciranda, festas populares, artesanato e saberes tradicionais.</p><a class="inline-link" href="#eventos">SAIBA MAIS →</a></div></article>
-<article class="knowledge-card searchable" data-key="pesca artesanal comunidades identidade local"><div class="knowledge-photo">Vida na ilha</div><div class="knowledge-body"><h3>Comunidades e saberes</h3><p>Práticas, modos de vida e conhecimentos ligados ao território.</p><a class="inline-link" href="#visitante">SAIBA MAIS →</a></div></article>
+<div class="kicker">Ilha de Itamaracá · Pernambuco</div>
+<h1>Ilha de <span>Itamaracá</span></h1>
+<p>Conheça o patrimônio histórico, as paisagens naturais e a cultura do nosso município.</p>
+<a class="primary-btn" href="#destaques">Explorar o destino <span>❯</span></a>
+</div></div><div class="hero-dots"><i></i><i></i><i></i></div></section>
+<div class="container search-area"><form class="search-box" id="searchForm"><span class="search-icon">⌕</span><input id="busca" type="search" placeholder="O que você procura? Ex: Forte Orange, Praia de Jaguaribe..." aria-label="Buscar no guia"><button type="submit">Pesquisar</button></form></div>
+<section class="container explore" id="explorar"><div class="section-title"><h2>Explore Itamaracá</h2></div>
+<div class="category-grid">
+<a class="category" href="#destaques"><span class="ico">●</span><span>Pontos<br>Turísticos</span></a>
+<a class="category" href="#praias"><span class="ico">≋</span><span>Praias</span></a>
+<a class="category" href="#historia"><span class="ico">▤</span><span>História</span></a>
+<a class="category" href="#cultura"><span class="ico">♬</span><span>Cultura</span></a>
+<a class="category" href="#gastronomia"><span class="ico">♨</span><span>Gastronomia</span></a>
+<a class="category" href="#hospedagem"><span class="ico">▰</span><span>Hospedagem</span></a>
+<a class="category" href="#eventos"><span class="ico">▦</span><span>Eventos</span></a>
 </div></section>
-
-<section class="section container" id="visitante" style="padding-top:0"><div class="section-head"><div><div class="eyebrow">Organize sua experiência</div><h2>Planeje sua visita</h2><p>Acesso, deslocamento na ilha, condições de visitação e orientações de segurança e preservação ambiental.</p></div></div>
-<div class="visitor-grid">
-<article class="visitor-card searchable" data-key="como chegar acesso transporte ponte igarassu pe 35"><div class="mini">Acesso</div><h3>Como chegar e circular</h3><p>O acesso à ilha é feito pelo continente, pela região de Igarassu, seguindo pela PE-35 e pela ponte sobre o Canal de Santa Cruz.</p><a class="inline-link" href="https://www.google.com/maps/search/?api=1&query=Ilha+de+Itamaraca+Pernambuco" target="_blank" rel="noopener">CONSULTAR MAPA ↗</a></article>
-<article class="visitor-card searchable" data-key="marés segurança praias correnteza preservação ambiental"><div class="mini">Orientações</div><h3>Marés e segurança</h3><p>As condições do mar variam conforme o trecho e a maré. Observe a sinalização e siga as orientações locais.</p><a class="inline-link" href="#praias">INFORMAÇÕES SOBRE PRAIAS →</a></article>
-<article class="visitor-card searchable" data-key="acessibilidade contato correções sugestões equipe cadastro estabelecimento"><div class="mini">Participe do guia</div><h3>Contato e contribuições</h3><p>Envie dúvidas, correções de conteúdo ou sugestões para ajudar a manter o guia atualizado.</p><a class="inline-link" href="mailto:henriquegabrielpc05@gmail.com">FALE COM A EQUIPE →</a></article>
+<section class="container content-section" id="destaques"><div class="section-heading"><h2>Destaques da Ilha</h2><a href="#explorar">Ver todos os pontos turísticos →</a></div>
+<div class="feature-grid">
+<article class="feature-card"><div class="feature-photo photo-fort"></div><div class="feature-info"><h3>Forte Orange</h3><p>Um dos principais marcos históricos de Itamaracá.</p><a href="https://www.google.com/maps/search/?api=1&query=Forte+Orange+Ilha+de+Itamaraca" target="_blank" rel="noopener">Saiba mais →</a></div></article>
+<article class="feature-card" id="praias"><div class="feature-photo photo-beach"></div><div class="feature-info"><h3>Praias de Itamaracá</h3><p>Águas, paisagens e natureza do litoral da ilha.</p><a href="#explorar">Saiba mais →</a></div></article>
+<article class="feature-card"><div class="feature-photo photo-church"></div><div class="feature-info"><h3>Igrejas e patrimônio</h3><p>Referências da história e da arquitetura local.</p><a href="#historia">Saiba mais →</a></div></article>
+<article class="feature-card" id="cultura"><div class="feature-photo photo-culture"></div><div class="feature-info"><h3>Cultura de Itamaracá</h3><p>Tradições populares que atravessam gerações.</p><a href="#eventos">Saiba mais →</a></div></article>
 </div></section>
-<div class="container"><div class="notice">O Guia Itamaracá é um portal turístico independente, sem vínculo institucional com a administração municipal. Reúne informações sobre o patrimônio histórico, as praias, a cultura e os serviços do município, com referência às fontes utilizadas e revisão editorial.</div></div>
+<section class="container promo-grid">
+<article class="promo promo-history" id="historia"><div class="promo-icon">♧</div><div><h3>Conheça a história da ilha</h3><p>De sua formação colonial à cultura popular, Itamaracá guarda um rico patrimônio histórico e cultural.</p><a href="#destaques">Saiba mais sobre a história →</a></div></article>
+<article class="promo promo-visit"><div class="promo-icon">♧</div><div><h3>Planeje sua visita</h3><p>Confira dicas, informações e orientações para aproveitar ainda melhor sua estadia na ilha.</p><a href="#visitante">Acessar o guia do visitante →</a></div></article>
+</section>
+<section class="container" id="visitante" style="padding:0 0 38px"><div class="section-heading"><h2>Guia do visitante</h2><a href="#inicio">Voltar ao início ↑</a></div><p style="color:#60788a;font-size:13px;line-height:1.7;max-width:760px">Informações úteis sobre acesso, deslocamento, visitação e preservação dos atrativos da Ilha de Itamaracá. Os dados específicos de cada local serão publicados após verificação das fontes.</p></section>
 </main>
 <footer><div class="container"><div class="footer-main">
-<div><div class="footer-logo">GUIA ITAMARACÁ</div><p>Descubra. Conheça. Se encante. Uma plataforma independente dedicada à valorização turística, histórica e cultural da Ilha de Itamaracá, em Pernambuco.</p></div>
-<div><h4>Navegação</h4><div class="footer-links"><a href="#inicio">Início</a><a href="#explore">Pontos turísticos</a><a href="#praias">Praias</a><a href="#historia">História</a><a href="#cultura">Cultura</a></div></div>
-<div><h4>Institucional e contato</h4><div class="footer-links"><a href="#visitante">Guia do visitante</a><a href="mailto:henriquegabrielpc05@gmail.com">Fale com a equipe</a><a href="mailto:henriquegabrielpc05@gmail.com">Cadastrar estabelecimento</a><a href="#visitante">Sugestões e correções</a></div></div>
-</div><div class="footer-bottom"><span>© 2026 GUIA ITAMARACÁ · Ilha de Itamaracá, Pernambuco, Brasil.</span><span>Portal turístico independente · Informações sujeitas à revisão editorial.</span></div></div></footer>
+<div class="footer-brand"><div class="brand-symbol"><span>♜</span></div><div class="brand-name">GUIA<strong>Itamaracá</strong><small>PORTAL DE INFORMAÇÕES TURÍSTICAS</small></div></div>
+<div class="footer-nav"><a href="#inicio">Início</a> | <a href="#destaques">Pontos Turísticos</a> | <a href="#praias">Praias</a> | <a href="#historia">História</a> | <a href="#cultura">Cultura</a> | <a href="#gastronomia">Gastronomia</a> | <a href="#hospedagem">Hospedagem</a> | <a href="#eventos">Eventos</a> | <a href="#visitante">Contato</a></div>
+<div class="social">Siga-nos: &nbsp; ◎ &nbsp; ▶</div>
+</div><div class="footer-bottom"><span>Ilha de Itamaracá – Pernambuco, Brasil</span><em>Descubra. Conheça. Se encante.</em></div></div></footer>
 <script>
-const hamb=document.getElementById('hamb'),nav=document.getElementById('nav');hamb.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-const form=document.getElementById('searchForm'),input=document.getElementById('search'),none=document.getElementById('noResults');
-function filterGuide(){const q=input.value.trim().toLocaleLowerCase('pt-BR');let visible=0;document.querySelectorAll('.searchable').forEach(el=>{const hay=(el.innerText+' '+(el.dataset.key||'')).toLocaleLowerCase('pt-BR');const ok=!q||hay.includes(q);el.style.display=ok?'':'none';if(ok)visible++});none.style.display=visible?'none':'block';}
-form.addEventListener('submit',e=>{e.preventDefault();filterGuide();document.getElementById('explore').scrollIntoView({behavior:'smooth'})});input.addEventListener('input',()=>{if(!input.value.trim())filterGuide()});
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const form=document.getElementById('searchForm'),input=document.getElementById('busca');
+form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim().toLocaleLowerCase('pt-BR');if(!q)return;const targets=[...document.querySelectorAll('.feature-card,.category,.promo')];let found=targets.find(el=>el.innerText.toLocaleLowerCase('pt-BR').includes(q));if(found){found.scrollIntoView({behavior:'smooth',block:'center'});found.style.outline='3px solid #ffc928';setTimeout(()=>found.style.outline='',2200)}else{alert('Não encontramos esse termo nesta página. Consulte as categorias ou tente outra busca.')}});
 </script>
-</body></html>
+</body>
+                                                                             </html>
