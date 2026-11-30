@@ -152,6 +152,143 @@ footer{background:var(--blue-dark);color:#fff;margin-top:20px}
  .promo-icon{width:42px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* IDENTIDADE VISUAL — camada ornamental do Guia Itamaracá */
+:root{
+  --sand:#fff8e9;
+  --gold:#dca91b;
+  --seafoam:#d9f2f4;
+  --ornament:#b8dbe5;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 22%,rgba(55,185,213,.055),transparent 28rem),
+    #fff;
+}
+.brand-mark{filter:drop-shadow(0 3px 2px rgba(6,59,99,.12))}
+.hero{overflow:hidden}
+.hero::after{
+  content:"";position:absolute;z-index:-1;right:-65px;bottom:-110px;
+  width:340px;height:340px;border:1px solid rgba(255,255,255,.22);
+  border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+.eyebrow{display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"✦";font-size:16px;color:var(--yellow)}
+.eyebrow::after{width:58px;height:2px;background:var(--yellow);margin:0 0 0 2px}
+.section-heading h2{
+  font-family:Georgia,"Times New Roman",serif;
+  letter-spacing:-.4px;
+}
+.section-heading h2::after{
+  width:76px;height:5px;border-radius:5px;
+  background:linear-gradient(90deg,var(--yellow) 0 62%,var(--aqua) 62%);
+}
+.explore-heading{position:relative}
+.explore-heading::before,.explore-heading::after{
+  width:clamp(24px,7vw,78px);height:1px;background:var(--ornament);
+  position:relative;
+}
+.explore-heading::before{box-shadow:7px -5px 0 -0.2px var(--ornament)}
+.explore-heading::after{box-shadow:-7px 5px 0 -0.2px var(--ornament)}
+.category{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:142px;padding:17px 9px 14px;
+  border:1px solid #c9e2ed;border-radius:17px;
+  background:linear-gradient(155deg,#f8fcff 0%,#e6f4fb 100%);
+  box-shadow:0 4px 12px rgba(7,80,128,.07);
+}
+.category::before{
+  content:"";position:absolute;z-index:-1;inset:7px;
+  border:1px solid rgba(55,185,213,.26);border-radius:12px;
+  pointer-events:none;
+}
+.category::after{
+  content:"✦";position:absolute;right:13px;top:10px;
+  color:#d7ad36;font-size:11px;opacity:.8;
+}
+.category svg{
+  width:46px;height:46px;padding:9px;
+  border-radius:50%;color:var(--blue);
+  background:linear-gradient(145deg,#fff,var(--seafoam));
+  border:1px solid #b9dce7;
+  box-shadow:0 3px 8px rgba(7,80,128,.12);
+  stroke-width:1.65;
+}
+.category span{font-family:Georgia,"Times New Roman",serif;font-size:14px}
+.category:hover{
+  background:linear-gradient(145deg,#fff8e8,#dff4f8);
+  border-color:#d9b84e;
+}
+.feature-card{
+  border-radius:17px;
+  border:1px solid #d4e5ec;
+  box-shadow:0 5px 16px rgba(10,48,72,.09);
+}
+.feature-card::after{
+  content:"";display:block;height:4px;
+  background:linear-gradient(90deg,var(--blue) 0 55%,var(--aqua) 55% 78%,var(--yellow) 78%);
+}
+.feature-image,.feature-image-fallback{height:190px}
+.feature-image{transition:transform .35s}
+.feature-card:hover .feature-image{transform:scale(1.035)}
+.feature-body{padding:17px}
+.feature-body h3{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:19px;letter-spacing:-.2px;
+}
+.feature-body p{font-size:13px}
+.text-link{
+  display:inline-flex;align-items:center;gap:7px;
+  border-bottom:1px solid rgba(7,80,128,.35);padding-bottom:2px;
+}
+.text-link::after{content:"↗";font-size:14px}
+.promo{position:relative;overflow:hidden;border:1px solid rgba(7,80,128,.08)}
+.promo::after{
+  content:"";position:absolute;right:-28px;bottom:-58px;width:170px;height:170px;
+  border:1px solid currentColor;border-radius:50%;opacity:.12;
+  box-shadow:0 0 0 13px transparent,0 0 0 14px currentColor,0 0 0 29px transparent,0 0 0 30px currentColor;
+  pointer-events:none;
+}
+.promo-icon{
+  width:68px;height:68px;padding:12px;border-radius:50%;
+  background:rgba(255,255,255,.14);border:1px solid currentColor;
+}
+.promo-yellow .promo-icon{background:#fff;border-color:#e8d49a}
+.promo h3{font-family:Georgia,"Times New Roman",serif;font-size:22px}
+.coming-card{
+  position:relative;overflow:hidden;border-radius:16px;
+  background:linear-gradient(145deg,#fff,#f4faff);
+  box-shadow:0 4px 14px rgba(7,80,128,.055);
+}
+.coming-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(var(--aqua),var(--yellow));
+}
+.coming-card h3{font-family:Georgia,"Times New Roman",serif;font-size:19px}
+.coming-label{background:#e5f3f8;border:1px solid #c8e3ed}
+footer{position:relative;overflow:hidden}
+footer::before{
+  content:"";display:block;height:7px;
+  background:repeating-linear-gradient(135deg,var(--yellow) 0 10px,var(--aqua) 10px 20px,var(--blue) 20px 30px);
+}
+.footer-brand .brand-mark{width:74px;height:62px}
+.footer-bottom{font-size:11px}
+@media(max-width:760px){
+  .category{min-height:119px}
+  .category svg{width:42px;height:42px}
+  .category span{font-size:12px}
+  .feature-image,.feature-image-fallback{height:145px}
+  .feature-body{padding:12px}
+  .feature-body h3{font-size:16px}
+  .feature-body p{font-size:11px}
+  .promo-icon{width:56px;height:56px;padding:10px}
+  .promo h3{font-size:19px}
+}
+@media(max-width:390px){
+  .category{min-height:82px}
+  .category svg{width:39px;height:39px}
+  .category span{font-size:12px}
+}
 </style>
 </head>
 <body>
