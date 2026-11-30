@@ -22,10 +22,10 @@ button,input{font:inherit}
 header{height:82px;background:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,43,73,.08)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:flex;align-items:center;gap:12px;min-width:245px}
-.brand-symbol{width:82px;height:64px;display:grid;place-items:center;color:var(--blue);font-size:40px;line-height:1;position:relative}
-.brand-symbol:before{content:"";position:absolute;width:61px;height:44px;border:4px solid var(--yellow);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(-20deg);top:3px;left:9px}
-.brand-symbol:after{content:"〰";position:absolute;bottom:0;left:7px;color:var(--aqua);font-size:42px;font-weight:bold}
-.brand-symbol span{position:relative;z-index:1;font-size:35px}
+.brand-symbol{width:82px;height:64px;display:grid;place-items:center;flex-shrink:0}
+.brand-symbol svg{width:82px;height:64px;display:block}
+.brand-symbol .brand-arc{fill:none;stroke:var(--yellow);stroke-width:4;stroke-linecap:round}
+.brand-symbol .brand-water{fill:none;stroke:var(--aqua);stroke-width:4;stroke-linecap:round}
 .brand-name{font-weight:900;line-height:1.02;color:var(--blue);font-size:17px;letter-spacing:-.3px}
 .brand-name strong{display:block;font-size:22px}
 .brand-name small{display:block;font-size:7px;letter-spacing:.08em;margin-top:4px}
@@ -60,7 +60,8 @@ h1 span{display:block;color:var(--yellow)}
 .category-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
 .category{min-height:124px;background:#eaf5fd;border:1px solid #deedf8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--blue);font-weight:800;font-size:13px;transition:.2s;padding:13px 7px}
 .category:hover{background:#d9efff;transform:translateY(-3px);box-shadow:var(--shadow)}
-.category .ico{font-size:34px;line-height:1.05;color:var(--blue)}
+.category .ico{width:38px;height:38px;display:grid;place-items:center;color:var(--blue)}
+.category .ico svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .content-section{padding:5px 0 35px}
 .section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .section-heading h2{font-size:27px;color:#0b3150;margin:0;font-weight:800;letter-spacing:-.7px}
@@ -82,7 +83,8 @@ h1 span{display:block;color:var(--yellow)}
 .promo{min-height:205px;border-radius:17px;overflow:hidden;display:flex;align-items:center;gap:22px;padding:25px 30px;position:relative}
 .promo-history{background:linear-gradient(110deg,#075080,#0c5e91);color:white}
 .promo-visit{background:#fff8e9;color:#103b5c}
-.promo-icon{font-size:55px;flex-shrink:0;line-height:1}
+.promo-icon{width:58px;height:58px;flex-shrink:0;display:grid;place-items:center}
+.promo-icon svg{width:56px;height:56px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .promo h3{font-size:20px;margin:0 0 9px}
 .promo p{font-size:12px;line-height:1.55;margin:0 0 14px;max-width:330px}
 .promo a{display:inline-block;border:1px solid currentColor;border-radius:24px;padding:9px 15px;font-size:11px;font-weight:800}
@@ -98,18 +100,18 @@ footer:before{content:"";height:20px;position:absolute;left:-3%;right:-3%;top:-1
 .social{text-align:right;font-size:11px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.22);padding:16px 0 25px;display:flex;justify-content:space-between;gap:15px;font-size:10px;color:#d5e5ef}
 .footer-bottom em{color:#ffe08a}
-@media(max-width:1000px){nav{gap:10px}nav a{font-size:10px}.brand{min-width:210px}.brand-symbol{width:65px}.category-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1000px){nav{gap:10px}nav a{font-size:10px}.brand{min-width:210px}.brand-symbol{width:65px}.brand-symbol svg{width:65px;height:54px}.category-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:700px){
- .container{width:calc(100% - 32px)}header{height:70px}.brand{min-width:0;gap:7px}.brand-symbol{width:52px;height:50px;font-size:30px}.brand-symbol:before{width:43px;height:34px;left:4px}.brand-symbol:after{font-size:32px}.brand-name{font-size:12px}.brand-name strong{font-size:17px}.brand-name small{font-size:6px}.brand-divider{height:38px}
+ .container{width:calc(100% - 32px)}header{height:70px}.brand{min-width:0;gap:7px}.brand-symbol{width:52px;height:50px}.brand-symbol svg{width:52px;height:46px}.brand-name{font-size:12px}.brand-name strong{font-size:17px}.brand-name small{font-size:6px}.brand-divider{height:38px}
  nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:15px 22px 20px;box-shadow:0 10px 20px #002e4d20;flex-direction:column;align-items:stretch;gap:5px}
  nav.open{display:flex}nav a{font-size:13px;padding:10px 12px}nav a.active,nav a:hover{padding:10px 12px}.header-search{display:none}.menu-btn{display:block}
  .hero{height:480px;background-position:57% center}.hero:after{bottom:-58px}.hero-content{padding:0 0 30px;max-width:90%}
  .kicker{font-size:10px}h1{font-size:53px;letter-spacing:-1.4px;max-width:410px}.hero p{font-size:15px;max-width:360px}
  .hero-dots{bottom:57px;right:8%}.search-area{margin-top:-30px}.search-box{border-radius:18px;padding:8px 9px 8px 14px;gap:8px}.search-icon{font-size:22px}.search-box input{font-size:11px;padding:10px 0}.search-box button{padding:12px 14px;font-size:10px}
  .explore{padding:24px 0 27px}.section-title{gap:12px}.section-title:before,.section-title:after{width:28px}.section-title h2{font-size:23px}
- .category-grid{grid-template-columns:repeat(4,1fr);gap:8px}.category{min-height:98px;border-radius:10px;font-size:10px;padding:8px 3px;gap:7px}.category .ico{font-size:27px}
+ .category-grid{grid-template-columns:repeat(4,1fr);gap:8px}.category{min-height:98px;border-radius:10px;font-size:10px;padding:8px 3px;gap:7px}.category .ico{width:31px;height:31px}.category .ico svg{width:28px;height:28px}
  .section-heading h2{font-size:22px}.section-heading a{font-size:9px}.feature-grid{grid-template-columns:repeat(2,1fr);gap:10px}.feature-photo{height:115px}.feature-info{padding:10px}.feature-info h3{font-size:12px;line-height:1.25}.feature-info p{font-size:10px;min-height:43px}
- .promo-grid{grid-template-columns:1fr;gap:12px;padding-bottom:28px}.promo{min-height:175px;padding:20px;gap:15px}.promo-icon{font-size:42px}.promo h3{font-size:17px}.promo p{font-size:11px;max-width:280px}.promo-visit:after{opacity:.45}
+ .promo-grid{grid-template-columns:1fr;gap:12px;padding-bottom:28px}.promo{min-height:175px;padding:20px;gap:15px}.promo-icon{width:46px;height:46px}.promo-icon svg{width:44px;height:44px}.promo h3{font-size:17px}.promo p{font-size:11px;max-width:280px}.promo-visit:after{opacity:.45}
  .footer-main{grid-template-columns:1fr;gap:18px;padding:36px 0 22px}.footer-nav{justify-content:flex-start;line-height:1.8}.social{text-align:left}.footer-bottom{display:block;line-height:1.8}.footer-bottom em{display:block}
 }
 @media(max-width:380px){h1{font-size:46px}.category-grid{grid-template-columns:repeat(2,1fr)}.category{min-height:82px;flex-direction:row;justify-content:flex-start;padding:12px}.category .ico{font-size:25px}.hero{height:455px}}
@@ -117,7 +119,7 @@ footer:before{content:"";height:20px;position:absolute;left:-3%;right:-3%;top:-1
 </head>
 <body>
 <header><div class="container head">
-<a class="brand" href="#inicio" aria-label="Guia Itamaracá início"><div class="brand-symbol"><span>♜</span></div><div class="brand-name">GUIA<strong>Itamaracá</strong><small>PORTAL DE INFORMAÇÕES TURÍSTICAS</small></div><div class="brand-divider"></div></a>
+<a class="brand" href="#inicio" aria-label="Guia Itamaracá início"><div class="brand-symbol"><svg viewBox="0 0 90 68" role="img" aria-label="Fortaleza, coqueiro e mar"><path class="brand-arc" d="M18 31C22 10 47 2 66 13"/><path d="M30 34h31v22H30z" fill="currentColor"/><path d="M26 34h39M34 28h23v6H34zM37 19h17v9H37zM42 12h7v7h-7z" fill="currentColor"/><path class="brand-water" d="M8 59c12-7 22 7 34 0s22 7 40 0M12 65c12-6 21 5 32 0s22 5 35 0"/></svg></div><div class="brand-name">GUIA<strong>Itamaracá</strong><small>PORTAL DE INFORMAÇÕES TURÍSTICAS</small></div><div class="brand-divider"></div></a>
 <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
 <nav id="nav"><a class="active" href="#inicio">Início</a><a href="#destaques">Pontos Turísticos</a><a href="#praias">Praias</a><a href="#historia">História</a><a href="#cultura">Cultura</a><a href="#gastronomia">Gastronomia</a><a href="#hospedagem">Hospedagem</a><a href="#eventos">Eventos</a></nav>
 <button class="header-search" onclick="document.getElementById('busca').focus()" aria-label="Pesquisar">⌕</button>
@@ -129,16 +131,16 @@ footer:before{content:"";height:20px;position:absolute;left:-3%;right:-3%;top:-1
 <p>Conheça o patrimônio histórico, as paisagens naturais e a cultura do nosso município.</p>
 <a class="primary-btn" href="#destaques">Explorar o destino <span>❯</span></a>
 </div></div><div class="hero-dots"><i></i><i></i><i></i></div></section>
-<div class="container search-area"><form class="search-box" id="searchForm"><span class="search-icon">⌕</span><input id="busca" type="search" placeholder="O que você procura? Ex: Forte Orange, Praia de Jaguaribe..." aria-label="Buscar no guia"><button type="submit">Pesquisar</button></form></div>
+<div class="container search-area"><form class="search-box" id="searchForm"><span class="search-icon" aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="O que você procura? Ex: Forte Orange, Praia de Jaguaribe..." aria-label="Buscar no guia"><button type="submit">Pesquisar</button></form></div>
 <section class="container explore" id="explorar"><div class="section-title"><h2>Explore Itamaracá</h2></div>
 <div class="category-grid">
-<a class="category" href="#destaques"><span class="ico">●</span><span>Pontos<br>Turísticos</span></a>
-<a class="category" href="#praias"><span class="ico">≋</span><span>Praias</span></a>
-<a class="category" href="#historia"><span class="ico">▤</span><span>História</span></a>
-<a class="category" href="#cultura"><span class="ico">♬</span><span>Cultura</span></a>
-<a class="category" href="#gastronomia"><span class="ico">♨</span><span>Gastronomia</span></a>
-<a class="category" href="#hospedagem"><span class="ico">▰</span><span>Hospedagem</span></a>
-<a class="category" href="#eventos"><span class="ico">▦</span><span>Eventos</span></a>
+<a class="category" href="#destaques"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-8 7-13a7 7 0 1 0-14 0c0 5 7 13 7 13Z"/><circle cx="12" cy="8" r="2"/></svg></span><span>Pontos<br>Turísticos</span></a>
+<a class="category" href="#praias"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 8c3-3 5 3 8 0s5 3 8 0 4 1 4 1M2 13c3-3 5 3 8 0s5 3 8 0 4 1 4 1M2 18c3-3 5 3 8 0s5 3 8 0 4 1 4 1"/></svg></span><span>Praias</span></a>
+<a class="category" href="#historia"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 5h8v14H3zM13 5h8v14h-8zM5 8h4M5 11h4M15 8h4M15 11h4"/></svg></span><span>História</span></a>
+<a class="category" href="#cultura"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V8l8-4v11M12 15c0-2 2-3 5-3V4l3-1v12M4 8l8-4"/><circle cx="7" cy="19" r="2"/><circle cx="15" cy="17" r="2"/></svg></span><span>Cultura</span></a>
+<a class="category" href="#gastronomia"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 21h12M8 17c-3-3 2-4 0-8M12 17c-3-3 2-5 0-9M16 17c-3-3 2-4 0-8M5 21l2-4h10l2 4"/></svg></span><span>Gastronomia</span></a>
+<a class="category" href="#hospedagem"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12H3Z"/><path d="M9 20v-7h6v7M3 9h18"/></svg></span><span>Hospedagem</span></a>
+<a class="category" href="#eventos"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M14 14h3M8 17h3"/></svg></span><span>Eventos</span></a>
 </div></section>
 <section class="container content-section" id="destaques"><div class="section-heading"><h2>Destaques da Ilha</h2><a href="#explorar">Ver todos os pontos turísticos →</a></div>
 <div class="feature-grid">
@@ -148,15 +150,15 @@ footer:before{content:"";height:20px;position:absolute;left:-3%;right:-3%;top:-1
 <article class="feature-card" id="cultura"><div class="feature-photo photo-culture"></div><div class="feature-info"><h3>Cultura de Itamaracá</h3><p>Tradições populares que atravessam gerações.</p><a href="#eventos">Saiba mais →</a></div></article>
 </div></section>
 <section class="container promo-grid">
-<article class="promo promo-history" id="historia"><div class="promo-icon">♧</div><div><h3>Conheça a história da ilha</h3><p>De sua formação colonial à cultura popular, Itamaracá guarda um rico patrimônio histórico e cultural.</p><a href="#destaques">Saiba mais sobre a história →</a></div></article>
-<article class="promo promo-visit"><div class="promo-icon">♧</div><div><h3>Planeje sua visita</h3><p>Confira dicas, informações e orientações para aproveitar ainda melhor sua estadia na ilha.</p><a href="#visitante">Acessar o guia do visitante →</a></div></article>
+<article class="promo promo-history" id="historia"><div class="promo-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56V24M32 36C15 36 10 25 13 17c8-2 16 3 19 13M32 31C32 14 43 8 51 12c2 9-4 17-19 19M32 44C18 44 14 54 18 59h28c4-5 0-15-14-15Z"/><path d="M22 56h20"/></svg></div><div><h3>Conheça a história da ilha</h3><p>De sua formação colonial à cultura popular, Itamaracá guarda um rico patrimônio histórico e cultural.</p><a href="#destaques">Saiba mais sobre a história →</a></div></article>
+<article class="promo promo-visit"><div class="promo-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="20" width="40" height="36" rx="5"/><path d="M23 20v-7a9 9 0 0 1 18 0v7M12 31h40M27 39h10"/></svg></div><div><h3>Planeje sua visita</h3><p>Confira dicas, informações e orientações para aproveitar ainda melhor sua estadia na ilha.</p><a href="#visitante">Acessar o guia do visitante →</a></div></article>
 </section>
 <section class="container" id="visitante" style="padding:0 0 38px"><div class="section-heading"><h2>Guia do visitante</h2><a href="#inicio">Voltar ao início ↑</a></div><p style="color:#60788a;font-size:13px;line-height:1.7;max-width:760px">Informações úteis sobre acesso, deslocamento, visitação e preservação dos atrativos da Ilha de Itamaracá. Os dados específicos de cada local serão publicados após verificação das fontes.</p></section>
 </main>
 <footer><div class="container"><div class="footer-main">
-<div class="footer-brand"><div class="brand-symbol"><span>♜</span></div><div class="brand-name">GUIA<strong>Itamaracá</strong><small>PORTAL DE INFORMAÇÕES TURÍSTICAS</small></div></div>
+<div class="footer-brand"><div class="brand-symbol"><svg viewBox="0 0 90 68" role="img" aria-label="Fortaleza, coqueiro e mar"><path class="brand-arc" d="M18 31C22 10 47 2 66 13"/><path d="M30 34h31v22H30z" fill="currentColor"/><path d="M26 34h39M34 28h23v6H34zM37 19h17v9H37zM42 12h7v7h-7z" fill="currentColor"/><path class="brand-water" d="M8 59c12-7 22 7 34 0s22 7 40 0M12 65c12-6 21 5 32 0s22 5 35 0"/></svg></div><div class="brand-name">GUIA<strong>Itamaracá</strong><small>PORTAL DE INFORMAÇÕES TURÍSTICAS</small></div></div>
 <div class="footer-nav"><a href="#inicio">Início</a> | <a href="#destaques">Pontos Turísticos</a> | <a href="#praias">Praias</a> | <a href="#historia">História</a> | <a href="#cultura">Cultura</a> | <a href="#gastronomia">Gastronomia</a> | <a href="#hospedagem">Hospedagem</a> | <a href="#eventos">Eventos</a> | <a href="#visitante">Contato</a></div>
-<div class="social">Siga-nos: &nbsp; ◎ &nbsp; ▶</div>
+<div class="social">Siga-nos</div>
 </div><div class="footer-bottom"><span>Ilha de Itamaracá – Pernambuco, Brasil</span><em>Descubra. Conheça. Se encante.</em></div></div></footer>
 <script>
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
@@ -166,4 +168,4 @@ const form=document.getElementById('searchForm'),input=document.getElementById('
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim().toLocaleLowerCase('pt-BR');if(!q)return;const targets=[...document.querySelectorAll('.feature-card,.category,.promo')];let found=targets.find(el=>el.innerText.toLocaleLowerCase('pt-BR').includes(q));if(found){found.scrollIntoView({behavior:'smooth',block:'center'});found.style.outline='3px solid #ffc928';setTimeout(()=>found.style.outline='',2200)}else{alert('Não encontramos esse termo nesta página. Consulte as categorias ou tente outra busca.')}});
 </script>
 </body>
-                                                                             </html>
+                                                                                                                                                                              </html>
