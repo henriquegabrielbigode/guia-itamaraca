@@ -168,4 +168,4 @@ const form=document.getElementById('searchForm'),input=document.getElementById('
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim().toLocaleLowerCase('pt-BR');if(!q)return;const targets=[...document.querySelectorAll('.feature-card,.category,.promo')];let found=targets.find(el=>el.innerText.toLocaleLowerCase('pt-BR').includes(q));if(found){found.scrollIntoView({behavior:'smooth',block:'center'});found.style.outline='3px solid #ffc928';setTimeout(()=>found.style.outline='',2200)}else{alert('Não encontramos esse termo nesta página. Consulte as categorias ou tente outra busca.')}});
 </script>
 </body>
-                                                                                                                                                                              </html>
+ </html>
