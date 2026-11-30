@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075080">
+  <meta name="description" content="Painel administrativo do Guia Itamaracá.">
+  <title>Painel administrativo | Guia Itamaracá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy:#063b63; --blue:#075080; --blue2:#0b6da5; --aqua:#dff5fa;
+      --yellow:#ffc928; --ink:#183247; --muted:#6b7f8e; --line:#e1eaf0;
+      --bg:#f3f7fa; --white:#fff; --green:#16845b; --red:#bd3b3b;
+      --shadow:0 14px 38px rgba(12,55,83,.09);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .hidden{display:none!important}
+    .topbar{background:linear-gradient(115deg,var(--navy),var(--blue2));color:white;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 5px 20px #063b6322}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{width:42px;height:42px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;color:var(--navy);font-size:22px;font-weight:900}
+    .brand strong{font:800 17px Manrope,sans-serif;display:block;letter-spacing:.2px}
+    .brand small{display:block;color:#d7edf7;font-size:11px;margin-top:2px}
+    .top-actions{display:flex;align-items:center;gap:12px}
+    .user-label{font-size:12px;color:#e4f3fa;max-width:220px;overflow-wrap:anywhere}
+    .btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;transition:.18s}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+    .btn-primary{background:var(--blue);color:white}
+    .btn-yellow{background:var(--yellow);color:var(--navy)}
+    .btn-light{background:#edf5f9;color:var(--blue)}
+    .btn-danger{background:#fff0f0;color:var(--red)}
+    .btn-small{padding:8px 11px;font-size:12px}
+    main{max-width:1160px;margin:30px auto;padding:0 18px 50px}
+    .intro{margin-bottom:22px}
+    .eyebrow{color:var(--blue2);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+    h1,h2,h3{font-family:Manrope,sans-serif}
+    h1{font-size:clamp(25px,4vw,34px);margin:7px 0;color:var(--navy)}
+    .intro p{color:var(--muted);margin:0;line-height:1.55}
+    .login-wrap{max-width:440px;margin:8vh auto;background:white;padding:30px;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+    .login-wrap h1{font-size:25px}
+    .login-wrap p{color:var(--muted);line-height:1.5;font-size:14px}
+    .field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+    .field label{font-size:12px;font-weight:800;color:#38556b}
+    .field input,.field textarea,.field select{width:100%;border:1px solid #d8e4eb;background:#fbfdfe;border-radius:10px;padding:12px 13px;color:var(--ink);outline:none}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:#4ba6cf;box-shadow:0 0 0 3px #4ba6cf22}
+    .field textarea{min-height:115px;resize:vertical;line-height:1.5}
+    .field small{font-size:11px;color:var(--muted)}
+    .notice{padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.45;margin:14px 0}
+    .notice.info{background:#eaf6fb;color:#205777}
+    .notice.error{background:#fff0f0;color:#a52e2e}
+    .notice.success{background:#eaf8f1;color:#176b4c}
+    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:20px;align-items:start}
+    .panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+    .panel-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .panel-head h2{font-size:17px;margin:0;color:var(--navy)}
+    .panel-body{padding:20px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+    .full{grid-column:1/-1}
+    .checks{display:flex;flex-wrap:wrap;gap:18px;margin:3px 0 18px}
+    .check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+    .check input{accent-color:var(--blue);width:16px;height:16px}
+    .form-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .list-tools{padding:14px 18px;border-bottom:1px solid var(--line)}
+    .list-tools input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;outline:none}
+    .content-list{padding:7px 13px 13px;max-height:760px;overflow:auto}
+    .content-item{display:flex;gap:12px;padding:13px 5px;border-bottom:1px solid #edf2f5;align-items:center}
+    .content-item:last-child{border-bottom:0}
+    .thumb{width:66px;height:62px;flex:0 0 66px;border-radius:10px;background:#e8f4f8;overflow:hidden;display:grid;place-items:center;color:#4d829b;font-size:22px}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .item-info{min-width:0;flex:1}
+    .item-info strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .item-meta{font-size:11px;color:var(--muted);margin-top:5px}
+    .status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800;margin-top:7px}
+    .status.published{background:#e7f7ef;color:#18724e}
+    .status.draft{background:#fff5d9;color:#87620a}
+    .item-actions{display:flex;gap:5px;flex-direction:column}
+    .empty{padding:30px 15px;text-align:center;color:var(--muted);font-size:13px}
+    .file-box{border:1px dashed #b8cfdd;background:#f7fbfd;border-radius:11px;padding:13px}
+    .file-box input{border:0;padding:5px 0;background:transparent}
+    .preview{max-width:100%;max-height:170px;border-radius:10px;margin-top:10px;display:none}
+    .footer-note{text-align:center;color:#8193a0;font-size:11px;margin-top:25px}
+    .loading{opacity:.65;pointer-events:none}
+    @media(max-width:850px){.dashboard-grid{grid-template-columns:1fr}.content-list{max-height:520px}}
+    @media(max-width:540px){.topbar{padding:13px 15px}.user-label{display:none}main{margin:22px auto;padding:0 12px 35px}.panel-body{padding:15px}.panel-head{padding:16px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.login-wrap{margin:6vh 13px;padding:23px}.item-actions .btn{padding:7px 8px}.brand strong{font-size:15px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GI</div>
+      <div><strong>GUIA ITAMARACÁ</strong><small>Painel de administração</small></div>
+    </div>
+    <div class="top-actions">
+      <span class="user-label" id="userLabel"></span>
+      <button class="btn btn-light btn-small hidden" id="logoutBtn" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginSection" class="login-wrap">
+      <div class="eyebrow">Área restrita</div>
+      <h1>Acesso administrativo</h1>
+      <p>Entre com o e-mail e a senha da conta autorizada a administrar o Guia Itamaracá.</p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com"></div>
+        <div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></div>
+        <button class="btn btn-primary" id="loginBtn" type="submit" style="width:100%">Entrar no painel</button>
+      </form>
+      <div id="loginMessage" aria-live="polite"></div>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="intro">
+        <div class="eyebrow">Gestão do portal</div>
+        <h1>Conteúdos do Guia</h1>
+        <p>Cadastre atrações, praias, informações históricas, cultura e outros conteúdos. Os itens publicados poderão aparecer no site público quando a integração for ativada.</p>
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-head"><h2 id="formTitle">Cadastrar conteúdo</h2><span class="eyebrow" id="formMode">NOVO ITEM</span></div>
+          <div class="panel-body">
+            <form id="contentForm">
+              <input type="hidden" id="contentId">
+              <div class="form-grid">
+                <div class="field full"><label for="title">Título *</label><input id="title" maxlength="140" required placeholder="Ex.: Forte Orange"></div>
+                <div class="field"><label for="category">Categoria *</label>
+                  <select id="category" required>
+                    <option value="">Selecione</option>
+                    <option value="pontos-turisticos">Pontos turísticos</option>
+                    <option value="praias">Praias</option>
+                    <option value="historia">História</option>
+                    <option value="cultura">Cultura</option>
+                    <option value="gastronomia">Gastronomia</option>
+                    <option value="hospedagem">Hospedagem</option>
+                    <option value="eventos">Eventos</option>
+                  </select>
+                </div>
+                <div class="field"><label for="location">Localidade</label><input id="location" maxlength="120" placeholder="Ex.: Vila Velha"></div>
+                <div class="field full"><label for="summary">Resumo</label><textarea id="summary" maxlength="350" style="min-height:76px" placeholder="Uma apresentação curta para o visitante."></textarea><small>Recomendado: até 350 caracteres.</small></div>
+                <div class="field full"><label for="description">Descrição completa</label><textarea id="description" placeholder="Conte a história, características, orientações e informações relevantes."></textarea></div>
+                <div class="field full"><label for="address">Endereço ou como chegar</label><input id="address" maxlength="250" placeholder="Referência, endereço ou orientação de acesso"></div>
+                <div class="field full">
+                  <label for="imageFile">Fotografia</label>
+                  <div class="file-box">
+                    <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+                    <small>JPG, PNG ou WEBP. Tamanho máximo: 5 MB. Se não enviar uma nova imagem ao editar, a imagem atual será mantida.</small>
+                    <img id="imagePreview" class="preview" alt="Pré-visualização da imagem selecionada">
+                  </div>
+                </div>
+                <div class="field"><label for="status">Situação</label><select id="status"><option value="rascunho">Rascunho</option><option value="publicado">Publicado</option></select></div>
+                <div class="field"><label for="order">Ordem de exibição</label><input id="order" type="number" min="0" step="1" value="0"></div>
+              </div>
+              <div class="checks">
+                <label class="check"><input id="featured" type="checkbox"> Marcar como destaque</label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" id="saveBtn" type="submit">Salvar conteúdo</button>
+                <button class="btn btn-light hidden" id="cancelEditBtn" type="button">Cancelar edição</button>
+                <button class="btn btn-light" id="clearBtn" type="button">Limpar formulário</button>
+              </div>
+              <div id="formMessage" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Conteúdos cadastrados</h2><button class="btn btn-light btn-small" id="refreshBtn" type="button">Atualizar</button></div>
+          <div class="list-tools"><input id="filterInput" type="search" placeholder="Buscar por título ou categoria..."></div>
+          <div id="contentList" class="content-list"><div class="empty">Carregando conteúdos...</div></div>
+        </section>
+      </div>
+      <p class="footer-note">Guia Itamaracá — painel privado. Não compartilhe sua senha de acesso.</p>
+    </section>
+  </main>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://ejkfazkwbfskyawivylj.supabase.co";
+  // Chave publicável: pode ficar no navegador. A segurança depende das políticas RLS do banco.
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_lZmQHuWX5O7Qg_NL8IeqlA_kUAsBRpg";
+  const BUCKET = "imagens-guia";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const $ = (id) => document.getElementById(id);
+  let currentUser = null;
+  let contents = [];
+  let currentImageUrl = "";
+  let previewObjectUrl = null;
+
+  function message(target, text, type = "info") {
+    $(target).innerHTML = text ? `<div class="notice ${type}">${escapeHtml(text)}</div>` : "";
+  }
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function categoryName(value) {
+    return ({
+      "pontos-turisticos":"Pontos turísticos","praias":"Praias","historia":"História",
+      "cultura":"Cultura","gastronomia":"Gastronomia","hospedagem":"Hospedagem","eventos":"Eventos"
+    })[value] || value || "Sem categoria";
+  }
+  function setBusy(button, busy, label) {
+    button.disabled = busy;
+    if (busy) { button.dataset.oldLabel = button.textContent; button.textContent = label || "Aguarde..."; }
+    else if (button.dataset.oldLabel) { button.textContent = button.dataset.oldLabel; delete button.dataset.oldLabel; }
+  }
+  async function verifyAdmin(user) {
+    const { data, error } = await client.from("administradores")
+      .select("usuario_id").eq("usuario_id", user.id).maybeSingle();
+    if (error) throw new Error("Não foi possível verificar a autorização de administrador: " + error.message);
+    if (!data) throw new Error("Esta conta não está autorizada na tabela de administradores.");
+    return true;
+  }
+  function showDashboard(user) {
+    currentUser = user;
+    $("loginSection").classList.add("hidden");
+    $("dashboardSection").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+    $("userLabel").textContent = user.email || "";
+    loadContents();
+  }
+  function showLogin() {
+    currentUser = null;
+    $("dashboardSection").classList.add("hidden");
+    $("loginSection").classList.remove("hidden");
+    $("logoutBtn").classList.add("hidden");
+    $("userLabel").textContent = "";
+  }
+  async function establishSession(session) {
+    if (!session?.user) { showLogin(); return; }
+    try {
+      await verifyAdmin(session.user);
+      showDashboard(session.user);
+    } catch (error) {
+      await client.auth.signOut();
+      showLogin();
+      message("loginMessage", error.message, "error");
+    }
+  }
+
+  $("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = $("loginBtn");
+    setBusy(button, true, "Verificando...");
+    message("loginMessage", "");
+    const { data, error } = await client.auth.signInWithPassword({
+      email: $("loginEmail").value.trim(),
+      password: $("loginPassword").value
+    });
+    setBusy(button, false);
+    if (error) { message("loginMessage", "Não foi possível entrar: " + error.message, "error"); return; }
+    try {
+      await verifyAdmin(data.user);
+      showDashboard(data.user);
+    } catch (err) {
+      await client.auth.signOut();
+      message("loginMessage", err.message, "error");
+    }
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    await client.auth.signOut();
+    showLogin();
+    message("loginMessage", "Sessão encerrada.", "success");
+  });
+
+  async function loadContents() {
+    $("contentList").innerHTML = '<div class="empty">Carregando conteúdos...</div>';
+    const { data, error } = await client.from("conteudos").select("*").order("ordem", {ascending:true}).order("criado_em", {ascending:false});
+    if (error) {
+      $("contentList").innerHTML = `<div class="empty">Erro ao carregar: ${escapeHtml(error.message)}</div>`;
+      return;
+    }
+    contents = data || [];
+    renderList();
+  }
+  function renderList() {
+    const query = $("filterInput").value.trim().toLocaleLowerCase("pt-BR");
+    const filtered = contents.filter(item =>
+      `${item.titulo} ${categoryName(item.categoria)} ${item.localizacao || ""}`.toLocaleLowerCase("pt-BR").includes(query)
+    );
+    if (!filtered.length) {
+      $("contentList").innerHTML = '<div class="empty">Nenhum conteúdo encontrado. Use o formulário para cadastrar o primeiro item.</div>';
+      return;
+    }
+    $("contentList").innerHTML = filtered.map(item => `
+      <article class="content-item">
+        <div class="thumb">${item.imagem_url ? `<img src="${escapeHtml(item.imagem_url)}" alt="" loading="lazy">` : "GI"}</div>
+        <div class="item-info">
+          <strong title="${escapeHtml(item.titulo)}">${escapeHtml(item.titulo)}</strong>
+          <div class="item-meta">${escapeHtml(categoryName(item.categoria))}${item.localizacao ? " · " + escapeHtml(item.localizacao) : ""}${item.destaque ? " · Destaque" : ""}</div>
+          <span class="status ${item.status === "publicado" ? "published" : "draft"}">${item.status === "publicado" ? "PUBLICADO" : "RASCUNHO"}</span>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-light btn-small" type="button" data-edit="${item.id}">Editar</button>
+          <button class="btn btn-danger btn-small" type="button" data-delete="${item.id}">Excluir</button>
+        </div>
+      </article>`).join("");
+    $("contentList").querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => editContent(btn.dataset.edit)));
+    $("contentList").querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", () => deleteContent(btn.dataset.delete)));
+  }
+  $("filterInput").addEventListener("input", renderList);
+  $("refreshBtn").addEventListener("click", loadContents);
+
+  function resetForm() {
+    $("contentForm").reset();
+    $("contentId").value = "";
+    $("order").value = "0";
+    $("formTitle").textContent = "Cadastrar conteúdo";
+    $("formMode").textContent = "NOVO ITEM";
+    $("saveBtn").textContent = "Salvar conteúdo";
+    $("cancelEditBtn").classList.add("hidden");
+    currentImageUrl = "";
+    $("imageFile").value = "";
+    $("imagePreview").style.display = "none";
+    $("imagePreview").removeAttribute("src");
+    if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = null;
+    message("formMessage", "");
+  }
+  $("clearBtn").addEventListener("click", resetForm);
+  $("cancelEditBtn").addEventListener("click", resetForm);
+
+  $("imageFile").addEventListener("change", () => {
+    const file = $("imageFile").files[0];
+    if (!file) return;
+    if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = URL.createObjectURL(file);
+    $("imagePreview").src = previewObjectUrl;
+    $("imagePreview").style.display = "block";
+  });
+
+  function editContent(id) {
+    const item = contents.find(entry => entry.id === id);
+    if (!item) return;
+    $("contentId").value = item.id;
+    $("title").value = item.titulo || "";
+    $("category").value = item.categoria || "";
+    $("location").value = item.localizacao || "";
+    $("summary").value = item.resumo || "";
+    $("description").value = item.descricao || "";
+    $("address").value = item.endereco || "";
+    $("status").value = item.status || "rascunho";
+    $("order").value = item.ordem ?? 0;
+    $("featured").checked = Boolean(item.destaque);
+    currentImageUrl = item.imagem_url || "";
+    $("imageFile").value = "";
+    if (currentImageUrl) {
+      $("imagePreview").src = currentImageUrl;
+      $("imagePreview").style.display = "block";
+    } else {
+      $("imagePreview").style.display = "none";
+    }
+    $("formTitle").textContent = "Editar conteúdo";
+    $("formMode").textContent = "EDIÇÃO";
+    $("saveBtn").textContent = "Salvar alterações";
+    $("cancelEditBtn").classList.remove("hidden");
+    message("formMessage", "Editando: " + item.titulo, "info");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  async function uploadImage(file) {
+    if (!file) return currentImageUrl;
+    const allowed = ["image/jpeg","image/png","image/webp"];
+    if (!allowed.includes(file.type)) throw new Error("Formato inválido. Use JPG, PNG ou WEBP.");
+    if (file.size > 5 * 1024 * 1024) throw new Error("A imagem ultrapassa o limite de 5 MB.");
+    const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const path = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
+    const { error } = await client.storage.from(BUCKET).upload(path, file, {
+      cacheControl:"3600", upsert:false, contentType:file.type
+    });
+    if (error) throw new Error("Falha no envio da imagem: " + error.message);
+    const { data } = client.storage.from(BUCKET).getPublicUrl(path);
+    return data.publicUrl;
+  }
+
+  $("contentForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentUser) { message("formMessage","Sua sessão expirou. Entre novamente.","error"); return; }
+    const button = $("saveBtn");
+    setBusy(button, true, "Salvando...");
+    message("formMessage", "");
+    try {
+      const imageUrl = await uploadImage($("imageFile").files[0]);
+      const record = {
+        titulo:$("title").value.trim(),
+        categoria:$("category").value,
+        resumo:$("summary").value.trim() || null,
+        descricao:$("description").value.trim() || null,
+        localizacao:$("location").value.trim() || null,
+        endereco:$("address").value.trim() || null,
+        imagem_url:imageUrl || null,
+        status:$("status").value,
+        destaque:$("featured").checked,
+        ordem:Math.max(0, Number.parseInt($("order").value || "0",10))
+      };
+      const id = $("contentId").value;
+      const result = id
+        ? await client.from("conteudos").update(record).eq("id",id).select().single()
+        : await client.from("conteudos").insert(record).select().single();
+      if (result.error) throw result.error;
+      resetForm();
+      message("formMessage", id ? "Conteúdo atualizado com sucesso." : "Conteúdo cadastrado com sucesso.", "success");
+      await loadContents();
+      window.scrollTo({top:0,behavior:"smooth"});
+    } catch (error) {
+      message("formMessage", "Não foi possível salvar: " + (error.message || "erro desconhecido"), "error");
+    } finally {
+      setBusy(button, false);
+    }
+  });
+
+  async function deleteContent(id) {
+    const item = contents.find(entry => entry.id === id);
+    if (!item || !confirm(`Excluir "${item.titulo}"? Esta ação não pode ser desfeita.`)) return;
+    const { error } = await client.from("conteudos").delete().eq("id",id);
+    if (error) { alert("Não foi possível excluir: " + error.message); return; }
+    if ($("contentId").value === id) resetForm();
+    await loadContents();
+  }
+
+  client.auth.getSession().then(({data}) => establishSession(data.session));
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") showLogin();
+  });
+})();
+</script>
+</body>
+</html>
