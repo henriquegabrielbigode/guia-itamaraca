@@ -50,3 +50,7 @@ $('newContentBtn').addEventListener('click',()=>newForm());$('managerNewBtn').ad
 db.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user)});
 })();
 </script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
